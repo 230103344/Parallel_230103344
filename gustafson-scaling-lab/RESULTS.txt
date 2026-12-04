@@ -1,0 +1,109 @@
+==============================================================================
+ Gustafson weak-scaling lab - verification report
+==============================================================================
+
+[task1.jsonl]
+  [PASS] calibration record present
+  [PASS] 12 trial records (expected >= 12)
+  [PASS] all required telemetry fields present
+  [PASS] getrusage counters (utime/stime/maxrss/nvcsw/nivcsw) recorded
+  [PASS] parent PID + >= p distinct worker PIDs per trial
+  [PASS] SHA-256 digest present for every trial
+  [PASS] Tp = T_setup + T_parallel + T_reduce
+  [PASS] trial wall-clock timestamps strictly increasing
+  [PASS] deterministic digest across repeated trials of the same p
+
+[task2.jsonl]
+  [PASS] calibration record present
+  [PASS] 8 trial records (expected >= 8)
+  [PASS] all required telemetry fields present
+  [PASS] getrusage counters (utime/stime/maxrss/nvcsw/nivcsw) recorded
+  [PASS] parent PID + >= p distinct worker PIDs per trial
+  [PASS] SHA-256 digest present for every trial
+  [PASS] Tp = T_setup + T_parallel + T_reduce
+  [PASS] trial wall-clock timestamps strictly increasing
+  [PASS] deterministic digest across repeated trials of the same p
+
+[task3.jsonl]
+  [PASS] calibration record present
+  [PASS] 8 trial records (expected >= 8)
+  [PASS] all required telemetry fields present
+  [PASS] getrusage counters (utime/stime/maxrss/nvcsw/nivcsw) recorded
+  [PASS] parent PID + >= p distinct worker PIDs per trial
+  [PASS] SHA-256 digest present for every trial
+  [PASS] Tp = T_setup + T_parallel + T_reduce
+  [PASS] trial wall-clock timestamps strictly increasing
+  [PASS] deterministic digest across repeated trials of the same p
+
+[task4.jsonl]
+  [PASS] calibration record present
+  [PASS] 8 trial records (expected >= 8)
+  [PASS] all required telemetry fields present
+  [PASS] getrusage counters (utime/stime/maxrss/nvcsw/nivcsw) recorded
+  [PASS] parent PID + >= p distinct worker PIDs per trial
+  [PASS] SHA-256 digest present for every trial
+  [PASS] Tp = T_setup + T_parallel + T_reduce
+  [PASS] trial wall-clock timestamps strictly increasing
+  [PASS] p=1: IPC hash == SharedMemory hash (cf1750a8f52b vs cf1750a8f52b)
+  [PASS] p=2: IPC hash == SharedMemory hash (1e4dc34850d7 vs 1e4dc34850d7)
+  [PASS] p=4: IPC hash == SharedMemory hash (3dd822ed333d vs 3dd822ed333d)
+  [PASS] p=8: IPC hash == SharedMemory hash (a4ad6791f83a vs a4ad6791f83a)
+
+[global]
+  [PASS] cumulative trial execution 1062.9s = 17.7 min (gate 600s)
+  wall-clock window of trials: 23.2 min
+  host: Isko-Macbook.local (Darwin 24.2.0, arm64, 8 CPUs, Python 3.13.5, start=spawn)
+
+Task 1 - Monte Carlo path integral (embarrassingly parallel)
++---+---------+--------+---------+-----------+-------------+------+
+| p | W(p)/W1 | Tp [s] | alpha_p | E_weak(p) | S_scaled(p) | runs |
++---+---------+--------+---------+-----------+-------------+------+
+| 1 |   1.000 |  22.79 | 0.00345 |    1.0000 |      1.0000 |    3 |
+| 2 |   2.000 |  26.24 | 0.00243 |    0.8684 |      1.9976 |    3 |
+| 4 |   4.000 |  32.68 | 0.00302 |    0.6973 |      3.9909 |    3 |
+| 8 |   8.000 |  51.70 | 0.00204 |    0.4407 |      7.9857 |    3 |
++---+---------+--------+---------+-----------+-------------+------+
+
+Task 2 - Memory bandwidth / L3-DRAM contention
++---+---------+--------+---------+-----------+-------------+------+
+| p | W(p)/W1 | Tp [s] | alpha_p | E_weak(p) | S_scaled(p) | runs |
++---+---------+--------+---------+-----------+-------------+------+
+| 1 |   1.000 |  26.95 | 0.00331 |    1.0000 |      1.0000 |    2 |
+| 2 |   2.000 |  30.51 | 0.00271 |    0.8835 |      1.9973 |    2 |
+| 4 |   4.000 |  35.17 | 0.00235 |    0.7663 |      3.9929 |    2 |
+| 8 |   8.000 |  52.83 | 0.00200 |    0.5102 |      7.9860 |    2 |
++---+---------+--------+---------+-----------+-------------+------+
+
+Task 3 - Parallel extraction + serial merge (expanding alpha_p)
++---+---------+--------+---------+-----------+-------------+------+
+| p | W(p)/W1 | Tp [s] | alpha_p | E_weak(p) | S_scaled(p) | runs |
++---+---------+--------+---------+-----------+-------------+------+
+| 1 |   1.000 |  17.22 | 0.04244 |    1.0000 |      1.0000 |    2 |
+| 2 |   2.000 |  19.97 | 0.06971 |    0.8626 |      1.9303 |    2 |
+| 4 |   4.000 |  24.53 | 0.11217 |    0.7021 |      3.6635 |    2 |
+| 8 |   8.000 |  37.77 | 0.14755 |    0.4561 |      6.9671 |    2 |
++---+---------+--------+---------+-----------+-------------+------+
+
+Task 4 - N-body N(p)=sqrt(p)*N1, Pool.map IPC
++---+---------+--------+---------+-----------+-------------+------+
+| p | W(p)/W1 | Tp [s] | alpha_p | E_weak(p) | S_scaled(p) | runs |
++---+---------+--------+---------+-----------+-------------+------+
+| 1 |   1.000 |  14.88 | 0.02368 |    1.0000 |      1.0000 |    1 |
+| 2 |   1.999 |  18.50 | 0.01823 |    0.8045 |      1.9818 |    1 |
+| 4 |   4.000 |  21.88 | 0.01653 |    0.6803 |      3.9504 |    1 |
+| 8 |   8.001 |  34.03 | 0.01172 |    0.4374 |      7.9180 |    1 |
++---+---------+--------+---------+-----------+-------------+------+
+
+Task 4 - N-body N(p)=sqrt(p)*N1, SharedMemory + Barrier
++---+---------+--------+---------+-----------+-------------+------+
+| p | W(p)/W1 | Tp [s] | alpha_p | E_weak(p) | S_scaled(p) | runs |
++---+---------+--------+---------+-----------+-------------+------+
+| 1 |   1.000 |  14.66 | 0.00617 |    1.0000 |      1.0000 |    1 |
+| 2 |   1.999 |  17.87 | 0.00844 |    0.8202 |      1.9916 |    1 |
+| 4 |   4.000 |  20.30 | 0.00627 |    0.7219 |      3.9812 |    1 |
+| 8 |   8.001 |  30.21 | 0.00552 |    0.4851 |      7.9614 |    1 |
++---+---------+--------+---------+-----------+-------------+------+
+
+==============================================================================
+ RESULT: PASS  (40 checks passed, 0 failed)
+==============================================================================
