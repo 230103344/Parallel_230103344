@@ -1,0 +1,83 @@
+====================================================================================
+ Karp-Flatt lab - verification report
+====================================================================================
+
+[task1.jsonl]
+  [PASS] calibration record present
+  [PASS] 21 timed trials (expected >= 21)
+  [PASS] all telemetry fields present
+  [PASS] getrusage voluntary/involuntary context switches recorded
+  [PASS] parent + worker PIDs recorded
+  [PASS] every run's SHA-256 matches its p=1 baseline
+  [PASS] wall-clock timestamps strictly increasing
+
+[task2.jsonl]
+  [PASS] calibration record present
+  [PASS] 12 timed trials (expected >= 12)
+  [PASS] all telemetry fields present
+  [PASS] getrusage voluntary/involuntary context switches recorded
+  [PASS] parent + worker PIDs recorded
+  [PASS] every run's SHA-256 matches its p=1 baseline
+  [PASS] wall-clock timestamps strictly increasing
+
+[task3.jsonl]
+  [PASS] calibration record present
+  [PASS] 12 timed trials (expected >= 12)
+  [PASS] all telemetry fields present
+  [PASS] getrusage voluntary/involuntary context switches recorded
+  [PASS] parent + worker PIDs recorded
+  [PASS] every run's SHA-256 matches its p=1 baseline
+  [PASS] wall-clock timestamps strictly increasing
+  [PASS] Task 3 SharedMemory grid hash == Task 2 grid hash (bit-for-bit)
+
+[task4.jsonl]
+  [PASS] calibration record present
+  [PASS] 10 timed trials (expected >= 10)
+  [PASS] all telemetry fields present
+  [PASS] getrusage voluntary/involuntary context switches recorded
+  [PASS] parent + worker PIDs recorded
+  [PASS] every run's SHA-256 matches its p=1 baseline
+  [PASS] wall-clock timestamps strictly increasing
+
+[global]
+  [PASS] total recorded wall-clock 620.7s = 10.3 min (gate 480s)
+  execution window: 10.4 min
+  host: Isko-Macbook.local (Darwin 24.2.0, arm64, 8 CPUs, Python 3.13.5, start=spawn)
+
+Unified Karp-Flatt summary (means over trials)
++-------+---------------+---+--------+--------+-------+-------+--------+------+
+| task  | mode          | p | T1 [s] | Tp [s] |  S(p) |  E(p) |   e(p) | runs |
++-------+---------------+---+--------+--------+-------+-------+--------+------+
+| task1 | serial        | 1 |  10.80 |  10.80 | 1.000 | 1.000 |      - |    3 |
+| task1 | process       | 2 |  10.80 |   5.62 | 1.923 | 0.961 | 0.0402 |    3 |
+| task1 | process       | 4 |  10.80 |   3.02 | 3.583 | 0.896 | 0.0388 |    3 |
+| task1 | process       | 8 |  10.80 |   2.35 | 4.589 | 0.574 | 0.1062 |    3 |
+| task1 | thread        | 2 |  10.80 |  10.92 | 0.989 | 0.495 | 1.0219 |    3 |
+| task1 | thread        | 4 |  10.80 |  10.79 | 1.002 | 0.250 | 0.9977 |    3 |
+| task1 | thread        | 8 |  10.80 |  10.75 | 1.005 | 0.126 | 0.9945 |    3 |
++-------+---------------+---+--------+--------+-------+-------+--------+------+
+| task2 | pool_map      | 1 |  20.11 |  20.11 | 1.000 | 1.000 |      - |    3 |
+| task2 | pool_map      | 2 |  20.11 |  13.46 | 1.494 | 0.747 | 0.3390 |    3 |
+| task2 | pool_map      | 4 |  20.11 |   9.02 | 2.229 | 0.557 | 0.2648 |    3 |
+| task2 | pool_map      | 8 |  20.11 |  10.18 | 1.975 | 0.247 | 0.4357 |    3 |
++-------+---------------+---+--------+--------+-------+-------+--------+------+
+| task3 | shared_memory | 1 |  21.42 |  21.42 | 1.000 | 1.000 |      - |    3 |
+| task3 | shared_memory | 2 |  21.42 |  14.69 | 1.458 | 0.729 | 0.3714 |    3 |
+| task3 | shared_memory | 4 |  21.42 |  11.08 | 1.933 | 0.483 | 0.3564 |    3 |
+| task3 | shared_memory | 8 |  21.42 |  12.43 | 1.723 | 0.215 | 0.5203 |    3 |
++-------+---------------+---+--------+--------+-------+-------+--------+------+
+| task4 | serial        | 1 |  24.41 |  24.41 | 1.000 | 1.000 |      - |    1 |
+| task4 | dynamic       | 2 |  24.41 |  12.65 | 1.929 | 0.964 | 0.0369 |    1 |
+| task4 | dynamic       | 4 |  24.41 |   7.75 | 3.150 | 0.787 | 0.0900 |    1 |
+| task4 | dynamic       | 8 |  24.41 |   6.42 | 3.802 | 0.475 | 0.1578 |    1 |
+| task4 | medium        | 2 |  24.41 |  12.86 | 1.898 | 0.949 | 0.0536 |    1 |
+| task4 | medium        | 4 |  24.41 |   7.25 | 3.364 | 0.841 | 0.0630 |    1 |
+| task4 | medium        | 8 |  24.41 |   4.78 | 5.106 | 0.638 | 0.0810 |    1 |
+| task4 | static        | 2 |  24.41 |  22.66 | 1.077 | 0.539 | 0.8567 |    1 |
+| task4 | static        | 4 |  24.41 |  13.60 | 1.795 | 0.449 | 0.4097 |    1 |
+| task4 | static        | 8 |  24.41 |   8.42 | 2.900 | 0.362 | 0.2513 |    1 |
++-------+---------------+---+--------+--------+-------+-------+--------+------+
+
+====================================================================================
+ RESULT: PASS  (30 checks passed, 0 failed)
+====================================================================================
