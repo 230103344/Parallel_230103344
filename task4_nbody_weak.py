@@ -266,7 +266,7 @@ def _shm_worker(wid, n, start, end, pos_name, vel_name, mass_name, barrier, read
     pos = shp.buf.cast("d")
     vel = shv.buf.cast("d")
     mv_m = shm_.buf.cast("d")
-    ms = mv_m.tolist()
+    ms = mv_m[:n].tolist()
     ready_q.put(os.getpid())
     go_ev.wait()
     tw = time.perf_counter_ns()
@@ -306,9 +306,9 @@ def run_shm(node, login, p, n):
     shv = shared_memory.SharedMemory(create=True, size=3 * n * 8)
     shm_ = shared_memory.SharedMemory(create=True, size=n * 8)
     pos = shp.buf.cast("d"); vel = shv.buf.cast("d"); mv_m = shm_.buf.cast("d")
-    pos[:] = array("d", xs + ys + zs)
-    vel[:] = array("d", vx + vy + vz)
-    mv_m[:] = array("d", ms)
+    pos[:3 * n] = array("d", xs + ys + zs)        # macOS rounds SHM size up to a page,
+    vel[:3 * n] = array("d", vx + vy + vz)        # so only the first 3n / n doubles are used
+    mv_m[:n] = array("d", ms)
     barrier = ctx.Barrier(p)
     ready_q, done_q, go_ev = ctx.Queue(), ctx.Queue(), ctx.Event()
     procs = []
@@ -322,8 +322,8 @@ def run_shm(node, login, p, n):
     go_ev.set()
     tele = [done_q.get() for _ in range(p)]
     t2 = time.perf_counter_ns()
-    a = pos.tolist()
-    b = vel.tolist()
+    a = pos[:3 * n].tolist()
+    b = vel[:3 * n].tolist()
     digest = state_digest(a[0:n], a[n:2 * n], a[2 * n:], b[0:n], b[n:2 * n], b[2 * n:])
     t3 = time.perf_counter_ns()
     for pr in procs:
